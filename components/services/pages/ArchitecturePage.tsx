@@ -21,12 +21,12 @@ export const ArchitecturePage: React.FC<ArchitecturePageProps> = ({
   prevService,
   nextService,
 }) => {
-  // Primary cover image is ORIN SHOPPING MALL
-  const heroImageSrc = "/design/architecture/ORIN/3.webp";
-
   const orinProject = ARCHITECTURE_DESIGN_PROJECTS.find((p) => p.id === "orin");
   const homexProject = ARCHITECTURE_DESIGN_PROJECTS.find((p) => p.id === "homex");
   const competitionsProject = ARCHITECTURE_DESIGN_PROJECTS.find((p) => p.id === "competitions");
+
+  // Primary cover image is ORIN SHOPPING MALL
+  const heroImageSrc = orinProject?.coverImage || "/design/architecture/ORIN/5.webp";
 
   return (
     <div className="w-full min-h-screen bg-black text-white selection:bg-[#00c8ff] selection:text-black">

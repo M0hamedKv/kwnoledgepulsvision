@@ -28,7 +28,7 @@ const DUAL_SHOWCASES: DualShowcaseItem[] = [
   {
     id: "design",
     title: "DESIGN",
-    image: "/design/interior/villa ksa/11_1.webp",
+    image: "/design/architecture/ORIN/5.webp",
     href: "/services/design",
   },
 ];

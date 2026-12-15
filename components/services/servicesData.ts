@@ -689,10 +689,10 @@ export const ALL_SERVICES: ServiceDetailItem[] = [
     accentColor: "#00c8ff",
     badge: "ARCHITECTURE & BIM",
     status: "active",
-    coverImage: "/design/architecture/ORIN/3.webp",
+    coverImage: "/design/architecture/ORIN/5.webp",
     mediaCountLabel: "3 COMMISSIONS + BIM",
     gallery: [
-      { id: "arch-1", title: "ORIN SHOPPING MALL", url: "/design/architecture/ORIN/3.webp", type: "image" },
+      { id: "arch-1", title: "ORIN SHOPPING MALL", url: "/design/architecture/ORIN/5.webp", type: "image" },
       { id: "arch-2", title: "HOMEX", url: "/design/architecture/HOMEX/01.webp", type: "image" },
       { id: "arch-3", title: "COMPETITIONS", url: "/work/diva-1.webp", type: "image" },
       { id: "arch-4", title: "AMAZON WAREHOUSE", url: "/design/interior/fox hills/1_View020000.webp", type: "image" },

@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { getAllServices } from "@/components/services/servicesData";
 import { DesignAccordionShowcase } from "@/components/services";
 import { ArrowRightIcon } from "@/svgs";
@@ -15,8 +16,7 @@ export default function DesignServicesPage() {
   const allServices = getAllServices();
   const designServices = allServices.filter((s) => s.disciplineSlug === "design");
 
-  const heroImageSrc =
-    "/design/interior/villa ksa/11_1.webp";
+  const heroImageSrc = "/design/architecture/ORIN/5.webp";
 
   return (
     <main className="w-full min-h-screen bg-black text-white selection:bg-[#00c8ff] selection:text-black">
@@ -26,9 +26,13 @@ export default function DesignServicesPage() {
       <section className="relative w-full min-h-screen flex flex-col justify-between pt-32 pb-12 px-6 sm:px-12 md:px-16 lg:px-20 overflow-hidden border-b border-white/10">
         {/* Full-bleed background image filling 100% of the Hero viewport */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-          <img src={heroImageSrc}
+          <Image
+            src={heroImageSrc}
             alt="Design Atelier & Architectural Engineering"
-            className="w-full h-full object-cover scale-102"
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover scale-102"
           />
           <div className="absolute inset-0 bg-black/45" />
           <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black/80 to-transparent" />

@@ -22,7 +22,7 @@ export const ARCHITECTURE_DESIGN_PROJECTS: ArchitectureProject[] = [
     badge: "8 RENDERS",
     description:
       "Sculptural architectural shopping mall celebrating tactile monolithic materials, seamless indoor-outdoor commercial flows, and monumental spatial volumes.",
-    coverImage: "/design/architecture/ORIN/3.webp",
+    coverImage: "/design/architecture/ORIN/5.webp",
     images: [
       "/design/architecture/ORIN/3.webp",
       "/design/architecture/ORIN/4.webp",
