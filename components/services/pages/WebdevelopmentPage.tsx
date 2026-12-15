@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ServiceDetailItem } from "../servicesData";
 import { ArrowRightIcon, ArrowLeftIcon } from "@/svgs";
 import { Lightbox, LightboxItem, EditorialWebSlider, EditorialWebItem } from "../showcase";
@@ -58,7 +59,8 @@ export const WebdevelopmentPage: React.FC<WebdevelopmentPageProps> = ({
     index: number;
   } | null>(null);
 
-  const heroImageSrc = "/work/diva-1.webp";
+  const heroImageSrc =
+    service.coverImage || "/interactive/webdevelopment/website-cover.webp";
 
   const handleOpenLightbox = (index: number) => {
     setLightboxState({
@@ -79,10 +81,13 @@ export const WebdevelopmentPage: React.FC<WebdevelopmentPageProps> = ({
           ===================================================================== */}
       <section className="relative w-full min-h-screen flex flex-col justify-between pt-32 pb-12 px-6 sm:px-12 md:px-16 lg:px-20 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-          <img
+          <Image
             src={heroImageSrc}
             alt="Web Development & Digital Architecture"
-            className="w-full h-full object-cover scale-102"
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover scale-102"
           />
           <div className="absolute inset-0 bg-black/50" />
           <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-black/80 to-transparent" />

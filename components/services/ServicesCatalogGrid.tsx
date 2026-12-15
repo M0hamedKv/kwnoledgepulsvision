@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ServiceDetailItem } from "./servicesData";
@@ -55,7 +56,8 @@ const ServiceCard3D: React.FC<{
   };
 
   const mediaVideo = service.coverVideo;
-  const mediaImage = service.coverImage || "/showcase-1.jpg";
+  const mediaImage = service.coverImage;
+  const posterUrl = mediaImage || getVideoPosterUrl(mediaVideo, 720);
 
   return (
     <div
@@ -74,21 +76,24 @@ const ServiceCard3D: React.FC<{
           {mediaVideo ? (
             <video
               src={getOptimizedVideoUrl(mediaVideo, { width: 720, quality: "good" })}
-              poster={mediaImage || getVideoPosterUrl(mediaVideo, 720)}
+              poster={posterUrl}
               autoPlay
               loop
               muted
               playsInline
-              preload="none"
+              preload="metadata"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-106 transition-transform duration-700 ease-out pointer-events-none"
             />
-          ) : (
-            <img
+          ) : mediaImage ? (
+            <Image
               src={mediaImage}
               alt={service.title}
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-106 transition-transform duration-700 ease-out pointer-events-none"
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover group-hover:scale-106 transition-transform duration-700 ease-out pointer-events-none"
             />
+          ) : (
+            <div className="absolute inset-0 bg-neutral-950" />
           )}
 
           {/* 2. Hover Reveal Overlay: Only appears on hover to display the service name */}

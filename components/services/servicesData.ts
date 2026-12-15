@@ -304,7 +304,7 @@ export const ALL_SERVICES: ServiceDetailItem[] = [
     badge: "CREATIVE ENGINEERING",
     status: "active",
     coverVideo: "/interactive/webdevelopment/seenintro.mp4",
-    coverImage: "/work/diva-1.webp",
+    coverImage: "/interactive/webdevelopment/website-cover.webp",
     mediaCountLabel: "4 DIGITAL PLATFORMS",
     gallery: [
       {
