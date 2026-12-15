@@ -749,7 +749,7 @@ export const ALL_SERVICES: ServiceDetailItem[] = [
     accentColor: "#00c8ff",
     badge: "AMAZON WAREHOUSE",
     status: "active",
-    coverVideo: "https://res.cloudinary.com/fbq1bvni/video/upload/v1793529386/close_to_building.mp4",
+    coverVideo: "https://res.cloudinary.com/fbq1bvni/video/upload/v1797336130/exploded_dirgram.mp4",
     coverImage: "/design/interior/fox hills/1_View020000.webp",
     mediaCountLabel: "AMAZON WAREHOUSE",
     gallery: [],

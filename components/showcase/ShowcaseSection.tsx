@@ -10,7 +10,7 @@ import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
 const DEFAULT_ITEMS: ShowcaseItem[] = [
   {
     id: "hero-vid-1",
-    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1793529386/close_to_building.mp4",
+    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1797336130/exploded_dirgram.mp4",
     alt: "Architectural Exterior Facade Perspective",
   },
   {
