@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
+import { getOptimizedVideoUrl, getVideoPosterUrl, playMutedVideo } from "@/lib/media";
 
 export interface InViewVideoProps {
   src: string;
@@ -34,7 +34,11 @@ export const InViewVideo: React.FC<InViewVideoProps> = ({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            video.play().catch(() => {});
+            if (isMuted) {
+              playMutedVideo(video);
+            } else {
+              video.play().catch(() => {});
+            }
           } else {
             video.pause();
           }
@@ -45,7 +49,7 @@ export const InViewVideo: React.FC<InViewVideoProps> = ({
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, [optimizedSrc]);
+  }, [optimizedSrc, isMuted]);
 
   return (
     <video
@@ -55,7 +59,7 @@ export const InViewVideo: React.FC<InViewVideoProps> = ({
       loop
       muted={isMuted}
       playsInline
-      preload="none"
+      preload="metadata"
       className={className}
     />
   );

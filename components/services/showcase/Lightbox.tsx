@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import { LightboxProps } from "./types";
+import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
 
 export const Lightbox: React.FC<LightboxProps> = ({
   items,
@@ -137,8 +138,12 @@ export const Lightbox: React.FC<LightboxProps> = ({
           {item.type === "video" ? (
             <video
               key={item.url}
-              src={item.url}
+              src={getOptimizedVideoUrl(item.url)}
+              poster={getVideoPosterUrl(item.url)}
               autoPlay
+              muted
+              playsInline
+              preload="metadata"
               controls
               className="max-h-[72vh] sm:max-h-[75vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/20 bg-black"
             />

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/svgs";
 import { AmbientSpotlights } from "@/components/ui";
+import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
 
 export interface EditorialWebItem {
   id: string;
@@ -237,7 +238,8 @@ export const EditorialWebSlider: React.FC<EditorialWebSliderProps> = ({
                 >
                   {item.type === "video" ? (
                     <video
-                      src={item.url}
+                      src={getOptimizedVideoUrl(item.url)}
+                      poster={getVideoPosterUrl(item.url)}
                       autoPlay
                       loop
                       muted

@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ServiceDetailItem } from "./servicesData";
-import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  getVideoPosterUrl,
+  playMutedVideo,
+} from "@/lib/media";
 
 interface DesignAccordionShowcaseProps {
   services: ServiceDetailItem[];
@@ -15,11 +20,23 @@ export const DesignAccordionShowcase: React.FC<DesignAccordionShowcaseProps> = (
   className = "",
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const isAnyHovered = hoveredIndex !== null;
 
+  useEffect(() => {
+    const getVisibleVideos = () =>
+      Array.from(containerRef.current?.querySelectorAll("video") ?? []).filter(
+        (v) => v.offsetParent !== null
+      );
+
+    getVisibleVideos().forEach(playMutedVideo);
+    return attachFirstTouchVideoUnlock(getVisibleVideos);
+  }, [services]);
+
   return (
     <div
+      ref={containerRef}
       className={`w-full overflow-hidden select-none ${className}`}
       onMouseLeave={() => setHoveredIndex(null)}
     >
@@ -68,7 +85,7 @@ export const DesignAccordionShowcase: React.FC<DesignAccordionShowcaseProps> = (
                     loop
                     muted
                     playsInline
-                    preload="none"
+                    preload="metadata"
                     className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none ${
                       isActive
                         ? "scale-108 brightness-100 opacity-100"
@@ -153,7 +170,7 @@ export const DesignAccordionShowcase: React.FC<DesignAccordionShowcaseProps> = (
                     loop
                     muted
                     playsInline
-                    preload="none"
+                    preload="metadata"
                     className={`w-full h-full object-cover transition-transform duration-700 ${
                       isActive ? "scale-105 opacity-100" : "scale-100 opacity-60"
                     }`}

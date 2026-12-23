@@ -2,6 +2,12 @@
 
 import React, { useEffect, useRef } from "react";
 import { AmbientSpotlights } from "@/components/ui";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  getVideoPosterUrl,
+  playMutedVideo,
+} from "@/lib/media";
 
 interface NodePoint {
   x: number;
@@ -31,16 +37,16 @@ export const InteractiveSolutionHero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Real video showing actual human hands interacting with proptech touch table in showroom
-  const backgroundVideoUrl =
-    "https://res.cloudinary.com/fbq1bvni/video/upload/v1793558191/MVI_8622.mov";
+  const backgroundVideoUrl = getOptimizedVideoUrl(
+    "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639911/imaquette.mp4"
+  );
+  const posterUrl = getVideoPosterUrl(backgroundVideoUrl);
 
-  // Ensure video autoplays smoothly across all browsers
+  // Ensure video autoplays smoothly across all mobile and desktop browsers
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      videoRef.current.play().catch(() => {});
-    }
-  }, []);
+    playMutedVideo(videoRef.current);
+    return attachFirstTouchVideoUnlock(() => (videoRef.current ? [videoRef.current] : []));
+  }, [backgroundVideoUrl]);
 
   // ─────────────────────────────────────────────────────────────────────────────
   // 3D SPATIAL PARTICLES & MATRIX CANVAS ENGINE (INTERACTIVE WITH USER MOUSE/TOUCH)
@@ -346,11 +352,12 @@ export const InteractiveSolutionHero: React.FC = () => {
         <video
           ref={videoRef}
           src={backgroundVideoUrl}
+          poster={posterUrl}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-cover scale-102 brightness-[0.55] contrast-[1.12]"
         />
         {/* Soft atmospheric gradients for text contrast */}

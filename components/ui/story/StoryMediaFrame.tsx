@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
+import { getOptimizedVideoUrl, getVideoPosterUrl, playMutedVideo } from "@/lib/media";
 
 export interface StoryMediaFrameProps {
   encodedVideoSrc?: string;
@@ -22,35 +23,38 @@ export const StoryMediaFrame: React.FC<StoryMediaFrameProps> = ({
 }) => {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted] = useState(true);
+  const normalizedVideoSrc = encodedVideoSrc ? getOptimizedVideoUrl(encodedVideoSrc) : "";
+  const posterUrl = getVideoPosterUrl(normalizedVideoSrc);
 
-  // High-performance video viewport playback observer with pre-buffering
+  // Viewport-only video playback observer to avoid exhausting mobile hardware decoders
   useEffect(() => {
     const vid = videoRef.current;
-    if (!vid || !encodedVideoSrc) return;
-
-    // Immediately trigger play on mount
-    vid.play().catch(() => {});
+    if (!vid || !normalizedVideoSrc) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            vid.play().catch(() => {});
+            if (isMuted) {
+              playMutedVideo(vid);
+            } else {
+              vid.play().catch(() => {});
+            }
           } else {
             vid.pause();
           }
         });
       },
       {
-        rootMargin: "300px 0px",
-        threshold: 0.01,
+        rootMargin: "120px 0px",
+        threshold: 0.05,
       }
     );
 
     observer.observe(vid);
     return () => observer.disconnect();
-  }, [encodedVideoSrc]);
+  }, [normalizedVideoSrc, isMuted]);
 
   // 3D Wave Tilt Physics (Instant cursor response)
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -115,15 +119,15 @@ export const StoryMediaFrame: React.FC<StoryMediaFrameProps> = ({
           className="story-img-content will-change-transform"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {encodedVideoSrc ? (
+          {normalizedVideoSrc ? (
             <video
               ref={videoRef}
-              src={encodedVideoSrc}
-              autoPlay
+              src={normalizedVideoSrc}
+              poster={posterUrl}
               loop
               muted={isMuted}
               playsInline
-              preload="auto"
+              preload="metadata"
               className="size-full object-cover pointer-events-none"
             />
           ) : imageSrc ? (

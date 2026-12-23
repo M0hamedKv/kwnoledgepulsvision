@@ -12,8 +12,8 @@ export interface IntroPreloaderProps {
 }
 
 const DEFAULT_VIDEO_URLS = [
-  "https://res.cloudinary.com/fbq1bvni/video/upload/v1797336130/exploded_dirgram.mp4",
-  "https://res.cloudinary.com/fbq1bvni/video/upload/v1793538889/street_2.mp4",
+  "/videos/exploded_dirgram.mp4",
+  "/videos/street_2.mp4",
 ];
 
 /**

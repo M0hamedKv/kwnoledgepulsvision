@@ -70,7 +70,7 @@ export const ALL_SERVICES: ServiceDetailItem[] = [
     accentColor: "#00c8ff",
     badge: "SALES GALLERY TECH",
     status: "active",
-    coverVideo: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639911/imaquette.mov",
+    coverVideo: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639911/imaquette.mp4",
     mediaCountLabel: "9 INTERACTIVE MODULES",
     gallery: [
       {
@@ -749,7 +749,7 @@ export const ALL_SERVICES: ServiceDetailItem[] = [
     accentColor: "#00c8ff",
     badge: "AMAZON WAREHOUSE",
     status: "active",
-    coverVideo: "https://res.cloudinary.com/fbq1bvni/video/upload/v1797336130/exploded_dirgram.mp4",
+    coverVideo: "/videos/exploded_dirgram.mp4",
     coverImage: "/design/interior/fox hills/1_View020000.webp",
     mediaCountLabel: "AMAZON WAREHOUSE",
     gallery: [],

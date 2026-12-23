@@ -5,7 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ServiceDetailItem } from "./servicesData";
 import { ArrowRightIcon, ArrowDownIcon } from "@/svgs";
-import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
+import { getOptimizedVideoUrl, getVideoPosterUrl, playMutedVideo, attachFirstTouchVideoUnlock } from "@/lib/media";
 
 interface ServiceDetailHeroProps {
   service: ServiceDetailItem;
@@ -102,7 +102,15 @@ export const ServiceDetailHero: React.FC<ServiceDetailHeroProps> = ({ service })
       }, 0.9);
     }, containerRef);
 
-    return () => ctx.revert();
+    const getHeroVideos = () =>
+      Array.from(containerRef.current?.querySelectorAll("video") ?? []);
+    getHeroVideos().forEach(playMutedVideo);
+    const cleanupVideoUnlock = attachFirstTouchVideoUnlock(getHeroVideos);
+
+    return () => {
+      cleanupVideoUnlock();
+      ctx.revert();
+    };
   }, [service]);
 
   // Interactive 3D Wave Tilt on the Featured Hero Preview Reel
@@ -166,7 +174,7 @@ export const ServiceDetailHero: React.FC<ServiceDetailHeroProps> = ({ service })
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             className="w-full h-full object-cover scale-102"
           />
           {/* Cinematic Contrast Overlays */}

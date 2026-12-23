@@ -7,7 +7,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ServicesSectionProps } from "./types";
 import { ArrowUpRightIcon } from "@/svgs";
-import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  getVideoPosterUrl,
+  playMutedVideo,
+} from "@/lib/media";
 import { AmbientSpotlights } from "@/components/ui";
 
 interface DualShowcaseItem {
@@ -22,7 +27,7 @@ const DUAL_SHOWCASES: DualShowcaseItem[] = [
   {
     id: "interactive-solution",
     title: "INTERACTIVE",
-    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639911/imaquette.mov",
+    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639911/imaquette.mp4",
     href: "/services/interactive-solution",
   },
   {
@@ -79,6 +84,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
     gsap.registerPlugin(ScrollTrigger);
 
+    const getCardVideos = () => {
+      const vids: HTMLVideoElement[] = [];
+      const v1 = card1Ref.current?.querySelector("video");
+      const v2 = card2Ref.current?.querySelector("video");
+      if (v1) vids.push(v1);
+      if (v2) vids.push(v2);
+      return vids;
+    };
+
+    const cleanupTouchUnlock = attachFirstTouchVideoUnlock(getCardVideos);
+
     const ctx = gsap.context(() => {
       // Header subtle reveal
       if (headerRef.current) {
@@ -125,20 +141,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           start: "top 95%",
           end: "bottom -20%",
           onEnter: () => {
-            card1Ref.current?.querySelector("video")?.play().catch(() => {});
-            card2Ref.current?.querySelector("video")?.play().catch(() => {});
+            getCardVideos().forEach(playMutedVideo);
           },
           onLeave: () => {
-            card1Ref.current?.querySelector("video")?.pause();
-            card2Ref.current?.querySelector("video")?.pause();
+            getCardVideos().forEach((v) => v.pause());
           },
           onEnterBack: () => {
-            card1Ref.current?.querySelector("video")?.play().catch(() => {});
-            card2Ref.current?.querySelector("video")?.play().catch(() => {});
+            getCardVideos().forEach(playMutedVideo);
           },
           onLeaveBack: () => {
-            card1Ref.current?.querySelector("video")?.pause();
-            card2Ref.current?.querySelector("video")?.pause();
+            getCardVideos().forEach((v) => v.pause());
           },
         });
       }
@@ -150,6 +162,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
     return () => {
       clearTimeout(refreshTimer);
+      cleanupTouchUnlock();
       ctx.revert();
     };
   }, []);
@@ -422,6 +435,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       <video
         src={optVideo}
         poster={poster}
+        autoPlay
         loop
         muted
         playsInline

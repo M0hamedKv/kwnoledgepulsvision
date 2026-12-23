@@ -5,32 +5,37 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ShowcaseSectionProps, ShowcaseItem } from "./types";
-import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  getVideoPosterUrl,
+  playMutedVideo,
+} from "@/lib/media";
 
 const DEFAULT_ITEMS: ShowcaseItem[] = [
   {
     id: "hero-vid-1",
-    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1797336130/exploded_dirgram.mp4",
+    video: "/videos/exploded_dirgram.mp4",
     alt: "Architectural Exterior Facade Perspective",
   },
   {
     id: "hero-vid-2",
-    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1793538889/street_2.mp4",
+    video: "/videos/street_2.mp4",
     alt: "Urban Streetscape & Compound Promenade",
   },
   {
     id: "hero-vid-3",
-    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795613600/CAM-PADEL_Interactive_LightMix_FINALmp4.mp4",
+    video: "/videos/CAM-PADEL.mp4",
     alt: "Structural Glass Padel Pavilion",
   },
   {
     id: "hero-vid-4",
-    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795614960/track_night.mp4",
+    video: "/videos/track_night.mp4",
     alt: "Night Atmospheric Illumination Master Track",
   },
   {
     id: "hero-vid-5",
-    video: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795615017/Untitled-5.mp4",
+    video: "/videos/Untitled-5.mp4",
     alt: "Cinematic Modern Architectural Visualization",
   },
 ];
@@ -100,13 +105,13 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
         start: "top 90%",
         end: "bottom top",
         onEnter: () => {
-          showcaseVideos.forEach((v) => v.play().catch(() => {}));
+          showcaseVideos.forEach(playMutedVideo);
         },
         onLeave: () => {
           showcaseVideos.forEach((v) => v.pause());
         },
         onEnterBack: () => {
-          showcaseVideos.forEach((v) => v.play().catch(() => {}));
+          showcaseVideos.forEach(playMutedVideo);
         },
         onLeaveBack: () => {
           showcaseVideos.forEach((v) => v.pause());
@@ -241,7 +246,14 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
       tl.to({}, { duration: curtainHoldDuration });
     }, containerRef);
 
-    return () => ctx.revert();
+    const cleanupTouchUnlock = attachFirstTouchVideoUnlock(() =>
+      Array.from(stickyRef.current?.querySelectorAll<HTMLVideoElement>("video") ?? [])
+    );
+
+    return () => {
+      cleanupTouchUnlock();
+      ctx.revert();
+    };
   }, [items, animVh, curtainVh]);
 
   // Centralized color: uses custom prop or fallback to CSS token in globals.css
@@ -298,6 +310,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
                 <video
                   src={optVideo}
                   poster={poster}
+                  autoPlay
                   loop
                   muted
                   playsInline

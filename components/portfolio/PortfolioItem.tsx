@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PortfolioFeatureItem } from "./types";
+import { getOptimizedVideoUrl, getVideoPosterUrl, playMutedVideo } from "@/lib/media";
 
 interface PortfolioItemProps {
   item: PortfolioFeatureItem;
@@ -19,6 +20,32 @@ export const PortfolioItem: React.FC<PortfolioItemProps> = ({
   const expandBoxRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const innerMediaRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!item.videoUrl) return;
+    const videoEl = videoRef.current;
+    if (!videoEl || typeof IntersectionObserver === "undefined") {
+      playMutedVideo(videoEl);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playMutedVideo(videoEl);
+          } else if (!videoEl.paused) {
+            videoEl.pause();
+          }
+        });
+      },
+      { rootMargin: "160px 0px", threshold: 0.05 }
+    );
+
+    observer.observe(videoEl);
+    return () => observer.disconnect();
+  }, [item.videoUrl]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current || !expandBoxRef.current) return;
@@ -264,7 +291,9 @@ export const PortfolioItem: React.FC<PortfolioItemProps> = ({
               {/* Showcase 3D Render Video or Image */}
               {item.videoUrl ? (
                 <video
-                  src={item.videoUrl}
+                  ref={videoRef}
+                  src={getOptimizedVideoUrl(item.videoUrl)}
+                  poster={getVideoPosterUrl(item.videoUrl)}
                   autoPlay
                   loop
                   muted

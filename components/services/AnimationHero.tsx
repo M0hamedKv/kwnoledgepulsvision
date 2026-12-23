@@ -3,6 +3,12 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { AmbientSpotlights } from "@/components/ui";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  getVideoPosterUrl,
+  playMutedVideo,
+} from "@/lib/media";
 
 interface DustMote {
   x: number;
@@ -42,13 +48,14 @@ export const AnimationHero: React.FC<AnimationHeroProps> = ({ videoSrc }) => {
   const lineBottomRef = useRef<HTMLDivElement>(null);
   const scrollCueRef = useRef<HTMLDivElement>(null);
 
-  // Ensure smooth muted autoplay on mount
+  const optimizedVideoSrc = getOptimizedVideoUrl(videoSrc);
+  const posterUrl = getVideoPosterUrl(optimizedVideoSrc);
+
+  // Ensure smooth muted autoplay on mount and mobile first-touch unlock
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      videoRef.current.play().catch(() => {});
-    }
-  }, [videoSrc]);
+    playMutedVideo(videoRef.current);
+    return attachFirstTouchVideoUnlock(() => (videoRef.current ? [videoRef.current] : []));
+  }, [optimizedVideoSrc]);
 
   // Choreographed GSAP architectural cinema title reveal
   useEffect(() => {
@@ -316,12 +323,13 @@ export const AnimationHero: React.FC<AnimationHeroProps> = ({ videoSrc }) => {
         >
           <video
             ref={videoRef}
-            src={videoSrc}
+            src={optimizedVideoSrc}
+            poster={posterUrl}
             autoPlay
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             className="w-full h-full object-cover brightness-[0.68] contrast-[1.08]"
           />
         </div>

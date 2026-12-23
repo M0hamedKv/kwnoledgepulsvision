@@ -6,7 +6,11 @@ import { HeroSectionProps } from "./types";
 import { HeroBackground } from "./HeroBackground";
 import { HeroTagline } from "./HeroTagline";
 import { HeroHeadline } from "./HeroHeadline";
-import { getOptimizedVideoUrl } from "@/lib/media";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  playMutedVideo,
+} from "@/lib/media";
 
 /**
  * HeroSection
@@ -24,8 +28,8 @@ import { getOptimizedVideoUrl } from "@/lib/media";
 let hasPlayedInitialHeroIntro = false;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  backgroundImageUrl = "/hero-bg.webp",
-  backgroundVideoUrl = "https://res.cloudinary.com/fbq1bvni/video/upload/v1797336130/exploded_dirgram.mp4",
+  backgroundImageUrl = "/videos/exploded_dirgram.webp",
+  backgroundVideoUrl = "/videos/exploded_dirgram.mp4",
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
@@ -79,14 +83,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         gsap.set(taglineScribble, { opacity: 0.6 });
       }
       if (bgVid) {
-        bgVid.play().catch(() => {});
+        playMutedVideo(bgVid);
       }
-      return;
+      return attachFirstTouchVideoUnlock(() => (bgVid ? [bgVid] : []));
     }
 
     const mountTime = performance.now();
 
     // Case B: First load or reload — Play the full cinematic intro
+    const cleanupTouchUnlock = attachFirstTouchVideoUnlock(() => (bgVid ? [bgVid] : []));
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -173,7 +178,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     const onVideoReady = () => {
       if (!isMounted) return;
       isVideoReady = true;
-      if (bgVid) bgVid.play().catch(() => {});
+      if (bgVid) playMutedVideo(bgVid);
     };
 
     if (bgVid) {
@@ -366,6 +371,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       if (elapsed > 500) {
         hasPlayedInitialHeroIntro = true;
       }
+      cleanupTouchUnlock();
       cancelAnimationFrame(animationFrameId);
       clearTimeout(timeoutId);
       document.body.style.overflow = originalOverflow;

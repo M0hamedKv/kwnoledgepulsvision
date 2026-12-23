@@ -2,6 +2,12 @@
 
 import React, { useEffect, useRef } from "react";
 import { AmbientSpotlights } from "@/components/ui";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  getVideoPosterUrl,
+  playMutedVideo,
+} from "@/lib/media";
 
 interface NodePoint {
   x: number;
@@ -36,17 +42,17 @@ export const ImaquetteHero: React.FC<ImaquetteHeroProps> = ({ coverVideo }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Cinematic video showing real hands interacting with proptech multi-touch table
-  const backgroundVideoUrl =
+  const backgroundVideoUrl = getOptimizedVideoUrl(
     coverVideo ||
-    "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639911/imaquette.mov";
+      "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639911/imaquette.mp4"
+  );
+  const posterUrl = getVideoPosterUrl(backgroundVideoUrl);
 
   // Ensure autoplay across all devices & browsers
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      videoRef.current.play().catch(() => {});
-    }
-  }, []);
+    playMutedVideo(videoRef.current);
+    return attachFirstTouchVideoUnlock(() => (videoRef.current ? [videoRef.current] : []));
+  }, [backgroundVideoUrl]);
 
   // ─────────────────────────────────────────────────────────────────────────────
   // INTERACTIVE DIGITAL MAQUETTE 3D MESH & RADAR CANVAS ENGINE
@@ -393,11 +399,12 @@ export const ImaquetteHero: React.FC<ImaquetteHeroProps> = ({ coverVideo }) => {
         <video
           ref={videoRef}
           src={backgroundVideoUrl}
+          poster={posterUrl}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-cover scale-102 brightness-[0.55] contrast-[1.12]"
         />
         {/* Soft atmospheric gradients for text contrast */}

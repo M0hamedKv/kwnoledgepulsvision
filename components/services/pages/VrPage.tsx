@@ -6,6 +6,12 @@ import { ServiceDetailItem } from "../servicesData";
 import { ArrowRightIcon, ArrowLeftIcon } from "@/svgs";
 import { Lightbox, LightboxItem } from "../showcase";
 import { AmbientSpotlights } from "@/components/ui";
+import {
+  attachFirstTouchVideoUnlock,
+  getOptimizedVideoUrl,
+  getVideoPosterUrl,
+  playMutedVideo,
+} from "@/lib/media";
 
 interface VrPageProps {
   service: ServiceDetailItem;
@@ -17,7 +23,7 @@ const VR_MEDIA = [
   {
     id: "vr-vid-1",
     title: "SPATIAL WALKTHROUGH & 6DOF INTERACTIVE EXPERIENCE",
-    url: "https://res.cloudinary.com/fbq1bvni/video/upload/v1793206916/ThirdPerson_gameplay.mp4",
+    url: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639311/ThirdPerson_gameplay.mp4",
     type: "video" as const,
     category: "VIDEOS",
   },
@@ -38,7 +44,7 @@ const VR_MEDIA = [
   {
     id: "vr-vid-2",
     title: "REAL-TIME INTERIOR SPATIAL NAVIGATION",
-    url: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795615017/Untitled-5.mp4",
+    url: "/videos/Untitled-5.mp4",
     type: "video" as const,
     category: "VIDEOS",
   },
@@ -59,7 +65,7 @@ const VR_MEDIA = [
   {
     id: "vr-vid-3",
     title: "360° DRONE AERIAL MASTERPLAN ORBIT",
-    url: "https://res.cloudinary.com/fbq1bvni/video/upload/v1793206972/DroneMode.mp4",
+    url: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795638724/DroneMode.mp4",
     type: "video" as const,
     category: "VIDEOS",
   },
@@ -80,7 +86,7 @@ const VR_MEDIA = [
   {
     id: "vr-vid-4",
     title: "DYNAMIC LIGHTMIX REAL-TIME SIMULATION",
-    url: "https://res.cloudinary.com/fbq1bvni/video/upload/v1795613600/CAM-PADEL_Interactive_LightMix_FINALmp4.mp4",
+    url: "/videos/CAM-PADEL.mp4",
     type: "video" as const,
     category: "VIDEOS",
   },
@@ -105,6 +111,7 @@ export const VrPage: React.FC<VrPageProps> = ({
   prevService,
   nextService,
 }) => {
+  const pageRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
   const [lightboxState, setLightboxState] = useState<{
@@ -113,14 +120,17 @@ export const VrPage: React.FC<VrPageProps> = ({
   } | null>(null);
 
   useEffect(() => {
-    if (heroVideoRef.current) {
-      heroVideoRef.current.muted = true;
-      heroVideoRef.current.play().catch(() => {});
-    }
-  }, []);
+    const getAllVideos = () =>
+      Array.from(pageRef.current?.querySelectorAll("video") ?? []);
 
-  const heroVideoSrc =
-    "https://res.cloudinary.com/fbq1bvni/video/upload/v1793206916/ThirdPerson_gameplay.mp4";
+    getAllVideos().forEach(playMutedVideo);
+    return attachFirstTouchVideoUnlock(getAllVideos);
+  }, [activeCategory]);
+
+  const heroVideoSrc = getOptimizedVideoUrl(
+    "https://res.cloudinary.com/fbq1bvni/video/upload/v1795639311/ThirdPerson_gameplay.mp4"
+  );
+  const heroPosterUrl = getVideoPosterUrl(heroVideoSrc);
 
   const categories = ["ALL", "VIDEOS", "360 PANORAMAS"];
 
@@ -142,7 +152,10 @@ export const VrPage: React.FC<VrPageProps> = ({
   };
 
   return (
-    <div className="w-full min-h-screen bg-black text-white selection:bg-[#00c8ff] selection:text-black">
+    <div
+      ref={pageRef}
+      className="w-full min-h-screen bg-black text-white selection:bg-[#00c8ff] selection:text-black"
+    >
       {/* =====================================================================
           1. FULL-BLEED HERO — PURE VIDEO, CENTERED TITLE ONLY
           ===================================================================== */}
@@ -151,6 +164,7 @@ export const VrPage: React.FC<VrPageProps> = ({
           <video
             ref={heroVideoRef}
             src={heroVideoSrc}
+            poster={heroPosterUrl}
             autoPlay
             loop
             muted
@@ -222,7 +236,8 @@ export const VrPage: React.FC<VrPageProps> = ({
               >
                 {item.type === "video" ? (
                   <video
-                    src={item.url}
+                    src={getOptimizedVideoUrl(item.url)}
+                    poster={getVideoPosterUrl(item.url)}
                     autoPlay
                     loop
                     muted

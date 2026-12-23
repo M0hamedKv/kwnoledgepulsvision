@@ -8,8 +8,8 @@ import { getOptimizedVideoUrl, getVideoPosterUrl } from "@/lib/media";
  * Single Responsibility: Renders the full-bleed background visual layer and subtle contrast overlay.
  */
 export const HeroBackground: React.FC<HeroBackgroundProps> = ({
-  imageUrl = "/hero-bg.webp",
-  videoUrl = "https://res.cloudinary.com/fbq1bvni/video/upload/v1797336130/exploded_dirgram.mp4",
+  imageUrl = "/videos/exploded_dirgram.webp",
+  videoUrl = "/videos/exploded_dirgram.mp4",
   alt = "KV Studio Architectural Visualization",
   priority = true,
 }) => {
