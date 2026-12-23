@@ -198,7 +198,7 @@ export const INTERIOR_PROJECTS: InteriorProject[] = [
     typology: 'PALATIAL RESIDENCE',
     badge: '30 RENDERS',
     description: 'Grand contemporary Saudi residential estate blending palatial volumes, private majlis suites, and custom bronze fixtures.',
-    coverImage: '/design/interior/villa ksa/11_1.webp',
+    coverImage: '/design/interior/villa ksa/1_Interactive_LightMix_View070000.webp',
     images: [
       '/design/interior/villa ksa/0.webp',
       '/design/interior/villa ksa/11_1.webp',

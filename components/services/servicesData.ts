@@ -818,7 +818,7 @@ export const ALL_SERVICES: ServiceDetailItem[] = [
     accentColor: "#00c8ff",
     badge: "SPATIAL ATELIER",
     status: "active",
-    coverImage: "/design/interior/villa ksa/11_1.webp",
+    coverImage: "/design/interior/villa ksa/1_Interactive_LightMix_View070000.webp",
     mediaCountLabel: "146 8K RENDERS",
     gallery: [],
     deliverables: [

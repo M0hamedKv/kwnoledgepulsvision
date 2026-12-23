@@ -28,7 +28,7 @@ export const InteriorPage: React.FC<InteriorPageProps> = ({
 }) => {
   const heroImageSrc =
     service?.coverImage ||
-    "/design/interior/villa ksa/11_1.webp";
+    "/design/interior/villa ksa/1_Interactive_LightMix_View070000.webp";
 
   return (
     <div className="w-full min-h-screen bg-black text-white selection:bg-[#00c8ff] selection:text-black">

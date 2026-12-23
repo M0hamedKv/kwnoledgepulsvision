@@ -58,7 +58,7 @@ export const DesignAccordionShowcase: React.FC<DesignAccordionShowcaseProps> = (
           const mediaImage =
             service.coverImage ||
             (service.gallery && service.gallery.find((g) => g.type === "image")?.url) ||
-            "/design/interior/villa ksa/11_1.webp";
+            "/design/interior/villa ksa/1_Interactive_LightMix_View070000.webp";
 
           return (
             <div
@@ -151,7 +151,7 @@ export const DesignAccordionShowcase: React.FC<DesignAccordionShowcaseProps> = (
           const mediaImage =
             service.coverImage ||
             (service.gallery && service.gallery.find((g) => g.type === "image")?.url) ||
-            "/design/interior/villa ksa/11_1.webp";
+            "/design/interior/villa ksa/1_Interactive_LightMix_View070000.webp";
 
           return (
             <div
